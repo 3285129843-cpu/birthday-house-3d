@@ -4640,7 +4640,7 @@ const SLegs=(g,w,dep,mat,ht)=>{for(const sx of[-1,1])for(const sz of[-1,1])d(.02
 const SHot=(g,cx,cz)=>h(g,{id:"sofa-new",label:"坐一会儿",type:"sit",position:new b(cx,1.06,cz-.2),look:new b(cx+1.5,1.05,cz-3.4)});
 const SOtt=(cx,cz,mat,leg)=>{const o=new Ke();o.position.set(cx,0,cz);r.add(o);const t=f(.72,.24,.56,.1,mat);t.position.y=.42;o.add(t);SLegs(o,.72,.56,leg,.3);return o;};
 
-const CX=-6.65,CZ=5.95;
+const CX=-6.6,CZ=5.42;
 const body=SMat(0xE9E1D5),seat=SMat(0xF4EDE2),pil=Velvet(0xD8AE9E);
 const g=new Ke();g.position.set(CX,0,CZ);r.add(g);
 const R=1.7,A=1.05,N=9;
@@ -4654,7 +4654,7 @@ for(let i=0;i<N;i++){
  s.rotation.y=-t;g.add(s);
 }
 const p1=f(.34,.34,.14,.07,pil);p1.position.set(-1.05,.78,.05);p1.rotation.z=.18;g.add(p1);
-T(g);SHot(g,CX,CZ);SOtt(CX,4.55,seat,SBrass);
+T(g);SHot(g,CX,CZ);SOtt(CX+1.55,5.65,seat,SBrass);
 
 }
 
