@@ -4779,6 +4779,46 @@ function installChampagneBirthdayScreen(){
  display.material=new pt({map:texture,toneMapped:!1});
 }
 installChampagneBirthdayScreen();
+
+const fabric=new Ie({color:0xC9B7A6,roughness:1});
+const fabricDeep=new Ie({color:0x9C8474,roughness:1});
+const rose=new Ie({color:0xD98FA3,roughness:1});
+const woodWarm=new Ie({color:0xB08B64,roughness:.78});
+const brass=new Ie({color:0xC6A46A,roughness:.35,metalness:.7});
+const ink=new Ie({color:0x2B2927,roughness:.5,metalness:.2});
+const leaf=new Ie({color:0x5E7A55,roughness:.9,side:Vt});
+const leafLite=new Ie({color:0x7A9870,roughness:.9,side:Vt});
+const potMat=new Ie({color:0xC8B9A6,roughness:.9});
+const warmLight=new Ie({color:0xFFF3DC,emissive:0xFFD9A0,emissiveIntensity:1.1,roughness:.7,side:Vt});
+
+{
+const gp=new Ke();gp.position.set(-2.35,0,6.35);gp.rotation.y=-0.55;r.add(gp);
+const seat=f(1.0,.2,.92,.09,fabricDeep);seat.position.set(0,.44,0);gp.add(seat);
+const back=f(1.0,.82,.2,.09,fabricDeep);back.position.set(0,.86,.38);gp.add(back);
+for(const dx of[-.48,.48]){const arm=f(.18,.5,.86,.07,fabricDeep);arm.position.set(dx,.62,-.02);gp.add(arm);}
+for(const dx of[-.42,.42])for(const dz of[-.34,.34])g(.06,.36,.06,woodWarm,dx,.18,dz,gp);
+const lamp=new Ke();lamp.position.set(-1.35,0,6.9);r.add(lamp);
+d(.2,.24,.04,brass,0,.02,0,lamp,16);
+d(.018,.018,1.62,brass,0,.83,0,lamp,8);
+d(.22,.34,.4,warmLight,0,1.72,0,lamp,16);
+const side=new Ke();side.position.set(-1.55,0,5.75);r.add(side);
+d(.34,.34,.05,woodWarm,0,.5,0,side,20);d(.035,.035,.48,brass,0,.25,0,side,8);
+for(let i=0;i<3;i++){const bk=g(.3,.04,.22,new Ie({color:[0xB58E86,0x8C9AA6,0xC7B495][i],roughness:.9}),0,.55+i*.045,0,side);bk.rotation.y=.2*i;}
+T(seat);
+}
+
+{
+const pend=new Ke();pend.position.set(-5.0,0,5.4);r.add(pend);
+d(.012,.012,.55,ink,0,ke-.28,0,pend,8);
+d(.28,.42,.34,warmLight,0,ke-.62,0,pend,20);
+d(.1,.1,.1,new Ie({color:0xFFE9C4,emissive:0xFFD49A,emissiveIntensity:2}),0,ke-.74,0,pend,12);
+const light=r.children.find(o=>o.isPointLight)?.clone();if(light){light.position.set(-5,ke-.8,5.4);light.intensity=.7;light.userData={};r.add(light);}
+const rug=new ye(new gt(2.3,1.6),new Ie({map:(function(){const cv=document.createElement('canvas');cv.width=256;cv.height=176;const c=cv.getContext('2d');c.fillStyle='#C9AFA0';c.fillRect(0,0,256,176);c.strokeStyle='#E6D8CB';c.lineWidth=8;c.strokeRect(14,14,228,148);return new ev(cv)})(),roughness:1}));
+rug.rotation.x=-Math.PI/2;rug.position.set(-2.6,.02,5.5);r.add(rug);
+const frame=new Ke();frame.position.set(-9.84,2.15,4.7);frame.rotation.y=Math.PI/2;r.add(frame);
+g(1.5,1.05,.05,woodWarm,0,0,0,frame);
+const art=new ye(new gt(1.36,.92),new pt({map:(function(){const cv=document.createElement('canvas');cv.width=256;cv.height=176;const c=cv.getContext('2d');c.fillStyle='#E9DCCB';c.fillRect(0,0,256,176);c.fillStyle='#C48E8E';c.beginPath();c.arc(128,70,38,0,Math.PI*2);c.fill();c.fillStyle='#7C8F78';c.fillRect(0,120,256,56);return new ev(cv)})(),toneMapped:!1}));art.position.z=.03;frame.add(art);
+}
 r.updateMatrixWorld(!0);const Mt=t.map(G=>new xn().setFromObject(G));return Ge(0),{colliders:Mt,interactables:n,entryDoor,updaters:i,setNight:Ge,flames:a,neon:P,get dog(){return v}}}const ft=r=>document.getElementById(r),is=ft("scene"),pr=window.matchMedia("(pointer: coarse)").matches,vn=new Qp({canvas:is,antialias:!pr,powerPreference:"high-performance",stencil:!1}),tA=Math.min(window.devicePixelRatio||1,pr?1.35:1.5);let ti=1;vn.setPixelRatio(tA);vn.setSize(window.innerWidth,window.innerHeight);vn.shadowMap.enabled=!0;vn.shadowMap.type=vP;vn.outputColorSpace=yt;vn.toneMapping=dP;vn.toneMappingExposure=1.08;const vr=new Vu,ht=new Gt(68,window.innerWidth/window.innerHeight,.08,170);ht.rotation.order="YXZ";ht.position.set(-13.2,1.65,2.075);ht.lookAt(-10,1.26,2.075);const Bt=L0(vr,rn),Zt=new kp(ht,document.body),me={started:!1,night:0,nightTarget:0,seated:null,tween:null,hover:null,room:null,keys:Object.create(null),touch:{x:0,y:0}},Or=[],Fr=new Zv;Fr.far=3.4;const Q0=new be(0,0),sP=new Nv,nA=ft("start"),U0=ft("hud"),j0=ft("crosshair"),oP=ft("interactHint"),ia=ft("toast"),ci=ft("modal"),R0=ft("modalTitle"),k0=ft("modalBody"),N0=ft("modalKicker"),CA=ft("standBtn"),xA=ft("paused"),nl=ft("fps"),aP=ft("roomName"),AP=ft("roomSub"),O0=ft("controlsTip");ft("startName").textContent=rn.name;document.querySelector(".modal-foot").textContent=`— ${rn.signature}`;let cP=0;function nn(r){ia.textContent=r,ia.classList.add("show"),clearTimeout(cP),cP=setTimeout(()=>ia.classList.remove("show"),2100)}function ao(r,e,t="FOR YOU"){ci.querySelector(".modal-foot").hidden=t==="探索指南",R0.textContent=r,k0.textContent=e,N0.textContent=t,ci.classList.remove("hidden"),Zt.isLocked&&Zt.unlock()}function SA(){ci.classList.add("hidden"),rl()}
 let housePointerLockTimer;
 function canRequestPointerLock() {
