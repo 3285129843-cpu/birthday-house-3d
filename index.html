@@ -4635,26 +4635,26 @@ const Velvet=(c)=>new Ie({color:c,roughness:.98});
 const Leather=(c)=>new Ie({color:c,roughness:.58,metalness:.02});
 const SBrass=new Ie({color:0xC6A46A,roughness:.3,metalness:.75});
 const SOak=new Ie({color:0x8B6A4A,roughness:.78});
-const SCane=new Ie({color:0xC9A97A,roughness:.9});
 const SLegs=(g,w,dep,mat,ht)=>{for(const sx of[-1,1])for(const sz of[-1,1])d(.022,.022,ht,mat,sx*(w/2-.2),ht/2,sz*(dep/2-.2),g,10);};
 const SHot=(g,cx,cz)=>h(g,{id:"sofa-new",label:"坐一会儿",type:"sit",position:new b(cx,1.06,cz-.2),look:new b(cx+1.5,1.05,cz-3.4)});
 const SOtt=(cx,cz,mat,leg)=>{const o=new Ke();o.position.set(cx,0,cz);r.add(o);const t=f(.72,.24,.56,.1,mat);t.position.y=.42;o.add(t);SLegs(o,.72,.56,leg,.3);return o;};
 
 const CX=-6.65,CZ=5.95;
-const body=SMat(0xE9E1D5),seat=SMat(0xF4EDE2),pil=Velvet(0xD8AE9E);
+const cream=SMat(0xEFE7DC),oat=SMat(0xE2D5C4),blush=Velvet(0xD8AE9E);
 const g=new Ke();g.position.set(CX,0,CZ);r.add(g);
-const R=1.7,A=1.05,N=9;
-for(let i=0;i<N;i++){
- const t=-A+2*A*i/(N-1);
- const seg=f(.40,.52,.30,.14,body);
- seg.position.set(R*Math.sin(t),.62,R*Math.cos(t)-R+.38);
- seg.rotation.y=-t;g.add(seg);
- const s=f(.34,.15,.44,.08,seat);
- s.position.set(R*Math.sin(t)*.82,.38,R*Math.cos(t)-R+.02);
- s.rotation.y=-t;g.add(s);
+const base=f(2.9,.16,1.15,.06,SOak);base.position.set(0,.18,0);g.add(base);
+for(let i=-1;i<=1;i++){const sf=f(.92,.30,.95,.14,cream);sf.position.set(i*.95,.44,-.05);g.add(sf);}
+for(let i=-2;i<=2;i++){
+ const lo=f(.55,.42,.34,.16,oat);lo.position.set(i*.55,.68,.40);g.add(lo);
+ const hi=f(.48,.38,.30,.15,cream);hi.position.set(i*.55+(i%2?.12:-.12),.92,.46);g.add(hi);
 }
-const p1=f(.34,.34,.14,.07,pil);p1.position.set(-1.05,.78,.05);p1.rotation.z=.18;g.add(p1);
-T(g);SHot(g,CX,CZ);SOtt(CX,4.55,seat,SBrass);
+for(const sx of[-1,1]){
+ const a1=f(.30,.42,1.05,.14,cream);a1.position.set(sx*1.42,.58,-.02);g.add(a1);
+ const a2=f(.26,.26,.95,.12,oat);a2.position.set(sx*1.42,.86,-.02);g.add(a2);
+}
+const p1=f(.32,.32,.14,.08,blush);p1.position.set(-.8,.80,.02);p1.rotation.z=.2;g.add(p1);
+T(g);SHot(g,CX,CZ);SOtt(CX,4.55,cream,SBrass);
+
 
 }
 
