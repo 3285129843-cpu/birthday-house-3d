@@ -4376,7 +4376,7 @@ applyWalnutInteriors();
 function applyTerracottaSoftFurnishings(){
  const spec={sofa:0xa46752,pillow:0xe0c291,extra:0x536a5b,curtain:0xb29874,linen:0xeadbc5,runner:0xa35f45,rug:"#a46450",ink:"#633b31",faint:"#edd5a2"};
  const material=color=>new Ie({color,roughness:.94});
- const sofaMat=material(spec.sofa),accent=material(spec.pillow),second=material(spec.extra);
+ const sofaMat=u.fabric,accent=material(spec.pillow),second=material(spec.extra);
  const linen=material(spec.linen),runner=material(spec.runner);
  const couch=r.children.find(o=>o.position.x===-6.9&&o.position.z===5.95);
  const bed=r.children.find(o=>o.position.x===-5&&o.position.z===-4.8);
@@ -4389,9 +4389,9 @@ function applyTerracottaSoftFurnishings(){
  cushion.position.set(x,.86,.265);
  cushion.rotation.x=-.19;cushion.rotation.z=x*.12;
  couch.add(cushion);}
- const throwBlanket=f(.50,.036,.89,.03,runner);
+ const throwBlanket=f(.50,.036,.89,.03,u.fabricLight);
  throwBlanket.position.set(-1.49,.72,-.16);throwBlanket.rotation.y=.075;couch.add(throwBlanket);
- const drape=f(.50,.25,.034,.01,runner);
+ const drape=f(.50,.25,.034,.01,u.fabricLight);
  drape.position.set(-1.46,.59,-.615);couch.add(drape);
  bed.children[1].material=linen;
  bed.children[2].material=accent;
