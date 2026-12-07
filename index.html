@@ -4819,6 +4819,28 @@ d(.28,.42,.34,warmLight,0,ke-.62,0,pend,20);
 d(.1,.1,.1,new Ie({color:0xFFE9C4,emissive:0xFFD49A,emissiveIntensity:2}),0,ke-.74,0,pend,12);
 const light=r.children.find(o=>o.isPointLight)?.clone();if(light){light.position.set(-5,ke-.8,5.4);light.intensity=.7;light.userData={};r.add(light);}
 }
+{
+const DG=new Ke();DG.position.set(0,0,4);DG.rotation.y=Math.PI/2;r.add(DG);
+const y0=.32,hh=ke-.32,cy=y0+hh/2,W=1.92;
+const flute=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=128;const cx=cv.getContext('2d');cx.fillStyle='rgba(226,232,238,.18)';cx.fillRect(0,0,64,128);for(let i=0;i<64;i+=8){cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(i,0,3,128);cx.fillStyle='rgba(118,128,138,.18)';cx.fillRect(i+3,0,2,128);}const tx=new ev(cv);tx.colorSpace=yt;tx.wrapS=tx.wrapT=yi;tx.repeat.set(6,1);return tx;})();
+const cane=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;const cx=cv.getContext('2d');cx.fillStyle='#D9BC90';cx.fillRect(0,0,64,64);cx.strokeStyle='#8A6B44';cx.lineWidth=2.4;for(let i=0;i<64;i+=8){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,64);cx.stroke();cx.beginPath();cx.moveTo(0,i);cx.lineTo(64,i);cx.stroke();}cx.strokeStyle='#B08E5C';cx.lineWidth=1;for(let i=4;i<64;i+=8){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,64);cx.stroke();cx.beginPath();cx.moveTo(0,i);cx.lineTo(64,i);cx.stroke();}const tx=new ev(cv);tx.colorSpace=yt;tx.wrapS=tx.wrapT=yi;tx.repeat.set(5,5);return tx;})();
+const glass=(col,op)=>new Mn({color:col,transparent:true,opacity:op,roughness:.15,metalness:0,side:Vt,depthWrite:false});
+const addHit=()=>{const HT=new ye(new gt(W,ke),new pt({visible:false}));HT.position.set(0,ke/2,-.06);DG.add(HT);h(HT,{id:'door-living-dining',label:'推门去餐厅',type:'door'});};
+
+const FM=new Ie({color:0xB89A67,roughness:.34,metalness:.66});
+const GT=new Mn({map:flute,color:0xFFF4E6,transparent:true,opacity:.74,roughness:.14,side:Vt,depthWrite:false});
+g(W,.05,Qt,FM,0,.02,0,DG);g(W,.14,Qt,FM,0,ke-.07,0,DG);
+for(const sx of[-1,1]){
+ const cx=sx*W/4,hw=W/2;
+ const gl=new ye(new gt(hw-.08,hh-.08),GT);gl.position.set(cx,cy,0);DG.add(gl);
+ for(const bx of[cx-hw/2+.025,cx+hw/2-.025])g(.05,hh,Qt,FM,bx,cy,0,DG);
+ g(hw,.05,Qt,FM,cx,y0+.02,0,DG);g(hw,.05,Qt,FM,cx,ke-.07,0,DG);
+ g(.035,hh,Qt,FM,cx,cy,0,DG);
+ g(.055,.42,.06,FM,cx+(sx<0?.32:-.32),1.15,.07,DG);
+}
+addHit();
+
+}
 r.updateMatrixWorld(!0);const Mt=t.map(G=>new xn().setFromObject(G));return Ge(0),{colliders:Mt,interactables:n,entryDoor,updaters:i,setNight:Ge,flames:a,neon:P,get dog(){return v}}}const ft=r=>document.getElementById(r),is=ft("scene"),pr=window.matchMedia("(pointer: coarse)").matches,vn=new Qp({canvas:is,antialias:!pr,powerPreference:"high-performance",stencil:!1}),tA=Math.min(window.devicePixelRatio||1,pr?1.35:1.5);let ti=1;vn.setPixelRatio(tA);vn.setSize(window.innerWidth,window.innerHeight);vn.shadowMap.enabled=!0;vn.shadowMap.type=vP;vn.outputColorSpace=yt;vn.toneMapping=dP;vn.toneMappingExposure=1.08;const vr=new Vu,ht=new Gt(68,window.innerWidth/window.innerHeight,.08,170);ht.rotation.order="YXZ";ht.position.set(-13.2,1.65,2.075);ht.lookAt(-10,1.26,2.075);const Bt=L0(vr,rn),Zt=new kp(ht,document.body),me={started:!1,night:0,nightTarget:0,seated:null,tween:null,hover:null,room:null,keys:Object.create(null),touch:{x:0,y:0}},Or=[],Fr=new Zv;Fr.far=3.4;const Q0=new be(0,0),sP=new Nv,nA=ft("start"),U0=ft("hud"),j0=ft("crosshair"),oP=ft("interactHint"),ia=ft("toast"),ci=ft("modal"),R0=ft("modalTitle"),k0=ft("modalBody"),N0=ft("modalKicker"),CA=ft("standBtn"),xA=ft("paused"),nl=ft("fps"),aP=ft("roomName"),AP=ft("roomSub"),O0=ft("controlsTip");ft("startName").textContent=rn.name;document.querySelector(".modal-foot").textContent=`— ${rn.signature}`;let cP=0;function nn(r){ia.textContent=r,ia.classList.add("show"),clearTimeout(cP),cP=setTimeout(()=>ia.classList.remove("show"),2100)}function ao(r,e,t="FOR YOU"){ci.querySelector(".modal-foot").hidden=t==="探索指南",R0.textContent=r,k0.textContent=e,N0.textContent=t,ci.classList.remove("hidden"),Zt.isLocked&&Zt.unlock()}function SA(){ci.classList.add("hidden"),rl()}
 let housePointerLockTimer;
 function canRequestPointerLock() {
