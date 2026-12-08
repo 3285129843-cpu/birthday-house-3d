@@ -4128,22 +4128,24 @@ const DStool=(x,z,topMat,legMat)=>{
 const DSit=(x,z)=>h(new Ke(),{id:'dining-seat',label:'坐下来吃点东西',type:'sit',position:new b(x,.95,z),look:new b(5,.9,4.1)});
 
 const wg=new Ke();wg.position.set(5,0,4.1);r.add(wg);
-const top=f(2.5,.085,1.2,.06,DOak);top.position.y=.76;wg.add(top);T(top);
+const DTimber=new Ie({color:0xC28A4E,roughness:.72});
+const top=f(3.4,.085,1.2,.06,DTimber);top.position.y=.76;wg.add(top);T(top);
 for(const sx of[-1,1]){
-  const leg=f(.12,.72,1.16,.05,DOak);
-  leg.position.set(sx*1.22,.37,0);
+  const leg=f(.13,.72,1.16,.05,DTimber);
+  leg.position.set(sx*1.62,.37,0);
   leg.rotation.z=sx*.07;
   wg.add(leg);
-  const foot=f(.16,.05,1.2,.03,DWalnut);
-  foot.position.set(sx*1.4,.03,0);
+  const foot=f(.17,.05,1.2,.03,DWalnut);
+  foot.position.set(sx*1.8,.03,0);
   wg.add(foot);
 }
 for(const sz of[-1,1]){
-  const bench=f(2.1,.1,.38,.05,DLeather);bench.position.set(5,.45,4.1+sz*.92);r.add(bench);
-  for(const sx of[-.85,.85])d(.035,.035,.4,DBrass,5+sx,.2,4.1+sz*.92,r,8);
+  const bench=f(2.9,.1,.38,.05,DLeather);bench.position.set(5,.45,4.1+sz*.92);r.add(bench);
+  const back=f(2.9,.4,.11,.05,DLeather);back.position.set(5,.72,4.1+sz*1.09);back.rotation.x=sz*.12;r.add(back);
+  for(const sx of[-1.3,1.3])d(.035,.035,.3,DBrass,5+sx,.32,4.1+sz*1.09,r,8);
+  for(const sx of[-1.05,1.05])d(.035,.035,.4,DBrass,5+sx,.2,4.1+sz*.92,r,8);
   DSit(5,4.1+sz*.92);
 }
-g(1.3,.02,.3,new Ie({color:0xC48E8E,roughness:.95}),5,.815,4.1,r);
 DFlower(5,4.1,1.22,0xC48E8E);
 const art=DCanvas(340,180,(c,w,h)=>{c.fillStyle='#F1E8DA';c.fillRect(0,0,w,h);c.strokeStyle='#7C8F78';c.lineWidth=14;c.beginPath();c.moveTo(20,140);c.bezierCurveTo(110,20,230,170,320,40);c.stroke();c.fillStyle='#C48E8E';c.beginPath();c.arc(270,60,20,0,Math.PI*2);c.fill();});
 DArt(r,9.86,2.15,4.4,-Math.PI/2,1.7,.9,art,DOak);
