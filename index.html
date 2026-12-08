@@ -4100,7 +4100,7 @@ const SSit=(x,z,look)=>h(new Ke(),{id:'study-seat',label:'坐下来看会儿书'
 const SLamp=(x,y,z,color)=>{const Q=new Ke;Q.position.set(x,0,z),r.add(Q);const ae=new Ie({color:15918802,emissive:16766624,emissiveIntensity:1,roughness:.7}),ce=new ye(new eo(.34,.32,18,1,!0),ae);ce.position.y=y,ce.rotation.x=Math.PI,Q.add(ce);const ge=new ni(color||16767400,.6,5,2);ge.position.y=y-.12,Q.add(ge),W(Q,ge,ae,"lamp-study","开灯 / 关灯");return Q;};
 
 SRug(5,-4.4,4.8,4.4);
-for(let i=0;i<3;i++){const z=-6.6+i*2.4,arch=new Ke;arch.position.set(5,0,z);r.add(arch);
+for(let i=0;i<2;i++){const z=-6.6+i*2.4,arch=new Ke;arch.position.set(5,0,z);r.add(arch);
  for(let k=0;k<=20;k++){const t=Math.PI*k/20;
   const x=2.5*Math.cos(t),y=1.1+1.4*Math.sin(t);
   const seg=f(.42,.22,.34,.02,SWalnut);seg.position.set(x,y,0);arch.add(seg);}
@@ -4112,7 +4112,7 @@ const bench=f(1.9,.11,.42,.05,SCream);bench.position.set(5,.45,-4.4);r.add(bench
 for(const sx of[-.75,.75])d(.035,.035,.4,SBrass,5+sx,.22,-4.4,r,8);
 SSit(5,-4.4);
 SLamp(5,2.8,-4.4);
-X(1.7,0,-2.0,1.6,'plant-study-arch');
+
 
 }
 {const R=new Ke;R.position.set(5,0,4.1),r.add(R),d(.011,.011,.62,u.metal,0,ke-.31,0,R,8);const ne=new ye(new Rr(.45,.018,8,36),u.brass);ne.rotation.x=Math.PI/2,ne.position.y=ke-.68,R.add(ne);const H=new Ie({color:16773336,emissive:16766624,emissiveIntensity:1});for(let ie=0;ie<5;ie++){const K=ie/5*Math.PI*2,oe=new ye(new tn(.075,10,8),H);oe.position.set(Math.cos(K)*.45,ke-.79,Math.sin(K)*.45),R.add(oe)}const $=new ni(16767400,.7,6,2);$.position.y=ke-.85,R.add($),W(R,$,H,"lamp-dining","开灯 / 关灯")}
