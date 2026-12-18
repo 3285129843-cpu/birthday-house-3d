@@ -4719,6 +4719,81 @@ function installSelectedLivingFurniture(){
  }
 }
 installSelectedLivingFurniture();
+
+
+installBedroomDesign();
+function installBedroomDesign(){
+ // 1) 收集旧的卧室家具节点（床/床头小柜/衣柜/绿植/床头灯）
+ const removed=new Set(r.children.filter(node=>{
+   const {x,y,z}=node.position;
+   return (x===-5&&z===-4.8)||(x===-4.4&&y===.78&&z===-3.85)||
+     (x===-9.55&&z===-2.6)||(x===-1.1&&z===-6.9)||
+     (x===-6.75&&z===-6.55)||(x===-3.25&&z===-6.55);
+ }));
+ // 旧地毯（Rs("bed"...) 生成的 plane）
+ for(const node of r.children){
+   if(node.isMesh&&node.geometry&&node.geometry.type==='PlaneGeometry'&&
+      Math.abs(node.position.x+5)<.05&&Math.abs(node.position.z+2.6)<.05&&node.position.y<.05)
+     removed.add(node);
+ }
+ // 从交互/阴影数组里剔除
+ for(let k=t.length-1;k>=0;k--){let it=t[k];while(it&&!removed.has(it))it=it.parent;if(it)t.splice(k,1);}
+ // 从灯光数组里剔除旧床头灯
+ for(let k=s.length-1;k>=0;k--){const id=s[k].data&&s[k].data.id||'';if(id.indexOf('lamp-bed')===0)s.splice(k,1);}
+ for(const it of removed)it.removeFromParent();
+ // 把旧灯对象从场景移除（注册在 s 里的 light）
+ for(const H of[-6.75,-3.25]){
+   for(const obj of [...r.children]){
+     const p=obj.position;
+     if(Math.abs(p.x-H)<.05&&Math.abs(p.z+6.55)<.05&&(Math.abs(p.y-.72)<.05||p.y===0))obj.removeFromParent();
+   }
+ }
+
+ // 2) 方案 helper
+ const BM=(c,rough=.9)=>new Ie({color:c,roughness:rough});
+ const BBrass=new Ie({color:0xC6A46A,roughness:.3,metalness:.72});
+ const BWalnut=new Ie({color:0x5C4030,roughness:.78});
+ const BOak=new Ie({color:0xB08A5E,roughness:.8});
+ const BLinen=new Ie({color:0xE9DFD2,roughness:.96});
+ const BCream=new Ie({color:0xF0E8DC,roughness:.94});
+ const BBlush=new Ie({color:0xC9908B,roughness:.95});
+ const BSage=new Ie({color:0x87927E,roughness:.93});
+ const BChar=new Ie({color:0x2B2A2D,roughness:.5,metalness:.35});
+ const BGlow=new Ie({color:0xFFE6BE,emissive:0xFFC98A,emissiveIntensity:.85,roughness:.7});
+ const BRug=(x,z,w,d)=>{const o=new ye(new gt(w,d),new Ie({map:Rs("bed","#e7ded6","#bfa9a3"),roughness:1}));o.rotation.x=-Math.PI/2;o.position.set(x,.022,z);r.add(o);return o;};
+ const BPad=(w,h,d,rad,m,x,y,z,p=r)=>{const o=f(w,h,d,rad,m);o.position.set(x,y,z);p.add(o);T(o);return o;};
+ const BBox=(w,h,d,m,x,y,z,p=r)=>g(w,h,d,m,x,y,z,p);
+ const BCyl=(rt,rb,h,m,x,y,z,seg=24,p=r)=>d(rt,rb,h,m,x,y,z,p,seg);
+ const BRing=(x,y,z,rad,tube,m,rotX)=>{const o=new ye(new Rr(rad,tube,12,48),m);o.position.set(x,y,z);if(rotX)o.rotation.x=rotX;r.add(o);return o;};
+ const BLight=(x,y,z,color,int)=>{const l=new ni(color||0xffd9a0,int||.6,6,2);l.position.set(x,y,z);r.add(l);return l;};
+ const BLamp=(x,y,z,color)=>{const Q=new Ke;Q.position.set(x,0,z);r.add(Q);const ae=new Ie({color:15918802,emissive:16766624,emissiveIntensity:1,roughness:.7}),ce=new ye(new eo(.32,.30,18,1,!0),ae);ce.position.y=y;ce.rotation.x=Math.PI;Q.add(ce);const ge=new ni(color||16767400,.6,5,2);ge.position.y=y-.12;Q.add(ge);W(Q,ge,ae,"lamp-bed-design","开灯 / 关灯");return Q;};
+ const BSit=(x,z,look)=>h(new Ke(),{id:'bedroom-seat',label:'躺一会儿',type:'sit',position:new b(x,.75,z),look:look||new b(-5,.9,-3.4)});
+ const BPlant=(x,z)=>{const N=new Ke;N.position.set(x,0,z);r.add(N);BCyl(.20,.16,.26,u.pot,0,.13,0,24,N);const L=u.plant.clone();for(let k=0;k<7;k++){const lf=new ye(new tn(.11,8,6),L);const a=k/7*Math.PI*2;lf.position.set(Math.cos(a)*.14,.42+(k%3)*.06,Math.sin(a)*.14);lf.rotation.z=Math.cos(a)*.5;lf.rotation.x=Math.sin(a)*.5;lf.scale.set(.7,1.7,.7);N.add(lf);}return N;};
+
+ // 3) 具体方案
+
+BRug(-5,-4.5,5.4,5.0);
+// 三联拱形床头（连续木块拱 + 软包芯）
+for(let g=0;g<3;g++){
+  const cx=-6.9+g*1.9;
+  for(let k=0;k<=16;k++){
+    const t=Math.PI*k/16,x=.95*Math.cos(t),y=1.05+1.05*Math.sin(t);
+    const seg=BPad(.3,.24,.3,.03,BM(0xC9AC8A),cx+x,y,-6.8);
+    seg.rotation.z=-t*.3;
+  }
+  BPad(1.5,1.0,.2,.06,BM(0xD8C4B0),cx,.6,-6.78);
+}
+// 悬浮床
+BPad(4.2,.22,3.1,.1,BM(0x7C5B42),-5,.2,-4.9);
+BPad(4.0,.3,2.9,.12,BLinen,-5,.44,-4.9);
+BPad(3.4,.1,1.7,.1,BBlush,-5,.6,-4.4);
+// 拱廊星点光
+for(const sx of[-7.9,-5,-2.1])BLight(sx,2.35,-5.4,0xffd9a0,.3);
+BRing(-5,2.55,-4.9,1.6,.035,BBrass,Math.PI/2);
+BLamp(-1.6,1.0,-2.6);
+BPlant(-8.7,-3.0);
+BSit(-5,-4.5,new b(-5,.9,-7.0));
+}
 {
 const SMat=(c,r=.9)=>new Ie({color:c,roughness:r});
 const Velvet=(c)=>new Ie({color:c,roughness:.98});
