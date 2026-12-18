@@ -5023,6 +5023,27 @@ for(const sx of[-1,1]){
  g(.055,.42,.06,FM2,cx+(sx<0?.32:-.32),1.15,.07,DG2);
 }
 addHit2();
+{
+const DG3=new Ke();DG3.position.set(0,0,-4);DG3.rotation.y=Math.PI/2;r.add(DG3);
+const y03=.32,hh3=ke-.32,cy3=y03+hh3/2,W3=1.92;
+const flute3=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=128;const cx=cv.getContext('2d');cx.fillStyle='rgba(226,232,238,.18)';cx.fillRect(0,0,64,128);for(let i=0;i<64;i+=8){cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(i,0,3,128);cx.fillStyle='rgba(118,128,138,.18)';cx.fillRect(i+3,0,2,128);}const tx=new ev(cv);tx.colorSpace=yt;tx.wrapS=tx.wrapT=yi;tx.repeat.set(6,1);return tx;})();
+const cane3=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;const cx=cv.getContext('2d');cx.fillStyle='#D9BC90';cx.fillRect(0,0,64,64);cx.strokeStyle='#8A6B44';cx.lineWidth=2.4;for(let i=0;i<64;i+=8){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,64);cx.stroke();cx.beginPath();cx.moveTo(0,i);cx.lineTo(64,i);cx.stroke();}cx.strokeStyle='#B08E5C';cx.lineWidth=1;for(let i=4;i<64;i+=8){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,64);cx.stroke();cx.beginPath();cx.moveTo(0,i);cx.lineTo(64,i);cx.stroke();}const tx=new ev(cv);tx.colorSpace=yt;tx.wrapS=tx.wrapT=yi;tx.repeat.set(5,5);return tx;})();
+const glass3=(col,op)=>new Mn({color:col,transparent:true,opacity:op,roughness:.15,metalness:0,side:Vt,depthWrite:false});
+const addHit3=()=>{const HT=new ye(new gt(W3,ke),new pt({visible:false}));HT.position.set(0,ke/2,-.06);DG3.add(HT);h(HT,{id:'door-study-bedroom',label:'推门去卧室',type:'door'});};
+
+const FM3=new Ie({color:0xB89A67,roughness:.34,metalness:.66});
+const GT3=new Mn({map:flute3,color:0xFFF4E6,transparent:true,opacity:.74,roughness:.14,side:Vt,depthWrite:false});
+g(W3,.05,Qt,FM3,0,.02,0,DG3);g(W3,.14,Qt,FM3,0,ke-.07,0,DG3);
+for(const sx of[-1,1]){
+ const cx=sx*W3/4,hw=W3/2;
+ const gl=new ye(new gt(hw-.08,hh3-.08),GT3);gl.position.set(cx,cy3,0);DG3.add(gl);
+ for(const bx of[cx-hw/2+.025,cx+hw/2-.025])g(.05,hh3,Qt,FM3,bx,cy3,0,DG3);
+ g(hw,.05,Qt,FM3,cx,y03+.02,0,DG3);g(hw,.05,Qt,FM3,cx,ke-.07,0,DG3);
+ g(.035,hh3,Qt,FM3,cx,cy3,0,DG3);
+ g(.055,.42,.06,FM3,cx+(sx<0?.32:-.32),1.15,.07,DG3);
+}
+addHit3();
+}
 }
 
 }
