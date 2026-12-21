@@ -5246,7 +5246,7 @@ is.addEventListener("pointerdown",event=>{
   is.setPointerCapture(event.pointerId);
 });
 is.addEventListener("pointermove",event=>{
-  if(!houseDrag||houseDrag.id!==event.pointerId||!Ao()||me.seated||me.tween)return;
+  if(!houseDrag||houseDrag.id!==event.pointerId||!Ao()||me.tween)return;
   const dx=event.clientX-houseDrag.x,dy=event.clientY-houseDrag.y;
   houseDrag.x=event.clientX;
   houseDrag.y=event.clientY;
@@ -5292,7 +5292,7 @@ window.addEventListener("blur", resetHouseInput);
 document.addEventListener("visibilitychange",()=>{
   if (document.hidden) resetHouseInput();
 });
-is.addEventListener("touchstart",r=>{if(me.started)for(const e of r.changedTouches)e.clientX<window.innerWidth*.45&&qr===null?(qr=e.identifier,Gr={x:e.clientX,y:e.clientY}):_r===null&&(_r=e.identifier,er={x:e.clientX,y:e.clientY},io=0)},{passive:!0});is.addEventListener("touchmove",r=>{if(me.started){r.preventDefault();for(const e of r.changedTouches)if(e.identifier===qr&&Gr){let t=e.clientX-Gr.x,n=e.clientY-Gr.y;const i=Math.hypot(t,n);i>42&&(t=t/i*42,n=n/i*42),ul.style.transform=`translate(${t}px, ${n}px)`,me.touch.x=t/42,me.touch.y=-n/42}else if(e.identifier===_r&&er){const t=e.clientX-er.x,n=e.clientY-er.y;io=Math.max(io,Math.hypot(t,n)),me.seated||(ht.rotation.y-=t*.0045,ht.rotation.x=Ar.clamp(ht.rotation.x-n*.0045,-1.25,1.25)),er={x:e.clientX,y:e.clientY}}}},{passive:!1});
+is.addEventListener("touchstart",r=>{if(me.started)for(const e of r.changedTouches)e.clientX<window.innerWidth*.45&&qr===null?(qr=e.identifier,Gr={x:e.clientX,y:e.clientY}):_r===null&&(_r=e.identifier,er={x:e.clientX,y:e.clientY},io=0)},{passive:!0});is.addEventListener("touchmove",r=>{if(me.started){r.preventDefault();for(const e of r.changedTouches)if(e.identifier===qr&&Gr){let t=e.clientX-Gr.x,n=e.clientY-Gr.y;const i=Math.hypot(t,n);i>42&&(t=t/i*42,n=n/i*42),ul.style.transform=`translate(${t}px, ${n}px)`,me.touch.x=t/42,me.touch.y=-n/42}else if(e.identifier===_r&&er){const t=e.clientX-er.x,n=e.clientY-er.y;io=Math.max(io,Math.hypot(t,n)),me.tween||(ht.rotation.y-=t*.0045,ht.rotation.x=Ar.clamp(ht.rotation.x-n*.0045,-1.25,1.25)),er={x:e.clientX,y:e.clientY}}}},{passive:!1});
 is.addEventListener("touchend",r=>{
   for (const touch of r.changedTouches) releaseHouseTouch(touch.identifier, false);
 },{passive:true});
