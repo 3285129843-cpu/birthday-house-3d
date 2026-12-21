@@ -5109,7 +5109,7 @@ function updateDogFollow(dt){
   }
   if(turn!==null){const diff=((turn-d.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;d.root.rotation.y+=diff*Math.min(1,dt*3)}
 }
-Bt.updaters.push(updateDogFollow);
+/* 肉包跟随已取消：不再注册 updateDogFollow，肉包安静待在窝里 */
 let housePointerLockTimer;
 function canRequestPointerLock() {
   return me.started && !pr && document.pointerLockElement !== Zt.domElement &&
